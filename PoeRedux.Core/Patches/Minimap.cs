@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using PoeRedux.Patches.ModColors;
 using System.Globalization;
@@ -31,8 +31,8 @@ public class Minimap : IPatch, IPatchSettings
         new(@"float4 walkability_map_color = lerp\(walkable_color, float4\([^)]*\), walkable_to_edge_ratio\);", RegexOptions.Compiled);
 
     public string Id => "minimap";
-    public string Name => "Minimap";
-    public string Description => "Whole minimap from the start";
+    public string Name => "小地图";
+    public string Description => "开局显示完整小地图";
 
     /// <summary>
     /// How strongly unexplored parts of the map show, from 0 (as the game draws them) to 1 (as if explored).

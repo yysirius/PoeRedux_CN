@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 
 namespace PoeRedux.Patches;
 
@@ -20,7 +20,7 @@ public abstract class SwitchPatch : IPatch, IPatchSettings
     public abstract IReadOnlyList<PatchSwitch> Switches { get; }
 
     /// <summary>What a switch that is on does, shown above the switches.</summary>
-    public virtual string SwitchHeader => "Removed";
+    public virtual string SwitchHeader => "已移除";
 
     /// <summary>Ids of the switches turned off. Starts with the switches that are off by default.</summary>
     public HashSet<string> Off => field ??= DefaultOff();

@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 
 namespace PoeRedux.Patches;
@@ -14,8 +14,8 @@ public class Particles : FolderSweepPatch
     internal static readonly FileTransform Blank = _ => Utf16.WithBom("0");
 
     public override string Id => "particles";
-    public override string Name => "Particles";
-    public override string Description => "No particle effects";
+    public override string Name => "粒子效果";
+    public override string Description => "移除粒子效果";
     public override string Root => "metadata";
     public override IReadOnlyList<string> Extensions { get; } = [".pet", ".trl"];
     public override IReadOnlyList<string> Excluded { get; } = [Mtx.Folder];
@@ -156,8 +156,8 @@ public class Effects : FolderSweepPatch
         AoFile.EmptyClientBlocks(text, EffectBlocks) is var cleaned && cleaned != text ? cleaned : null);
 
     public override string Id => "effects";
-    public override string Name => "Effects";
-    public override string Description => "No skill, buff and monster effects";
+    public override string Name => "技能特效";
+    public override string Description => "移除技能、增益与怪物特效";
     public override string Root => "metadata";
     public override IReadOnlyList<string> Extensions { get; } = [".epk", ".ao"];
     public override IReadOnlyList<string> Excluded { get; } = [Mtx.Folder];
@@ -337,8 +337,8 @@ public class Mtx : FolderSweepPatch
     internal const string Folder = "metadata/effects/microtransactions";
 
     public override string Id => "mtx";
-    public override string Name => "Microtransactions";
-    public override string Description => "No shop cosmetic effects";
+    public override string Name => "商城特效";
+    public override string Description => "移除商城外观特效";
     public override string Root => Folder;
     public override IReadOnlyList<string> Extensions { get; } = [".pet", ".trl", ".epk", ".ao"];
 

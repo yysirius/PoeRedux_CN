@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 
 namespace PoeRedux.Patches;
@@ -6,8 +6,8 @@ namespace PoeRedux.Patches;
 public class Delirium : IPatch
 {
     public string Id => "delirium";
-    public string Name => "Delirium";
-    public string Description => "No Delirium fog or ash";
+    public string Name => "迷雾";
+    public string Description => "移除迷雾与灰烬";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

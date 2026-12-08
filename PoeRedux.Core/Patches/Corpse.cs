@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using System.Text.RegularExpressions;
 
@@ -7,8 +7,8 @@ namespace PoeRedux.Patches;
 public class Corpse : IPatch
 {
     public string Id => "corpse";
-    public string Name => "Corpses";
-    public string Description => "Bodies vanish a second after death";
+    public string Name => "尸体";
+    public string Description => "死亡一秒后尸体消失";
 
     public void Collect(DirectoryNode root, PatchPlan plan) =>
         HideCorpses(root, plan, onDeath: "{Delay( 1.0, { DisableRendering(); } );}");

@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Patches.Black;
 
 namespace PoeRedux.Patches;
@@ -6,8 +6,8 @@ namespace PoeRedux.Patches;
 public class BlackScreen : IPatch
 {
     public string Id => "black-screen";
-    public string Name => "Black Screen";
-    public string Description => "Black game screen, experimental";
+    public string Name => "黑屏";
+    public string Description => "游戏画面全黑，实验性";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

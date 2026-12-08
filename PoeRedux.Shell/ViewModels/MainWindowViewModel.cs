@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PoeRedux.Models;
 using PoeRedux.Patches;
@@ -88,9 +88,9 @@ public partial class MainWindowViewModel : ObservableObject
 
     public string BackupText => PatchedFiles switch
     {
-        0 => "Game files untouched",
-        1 => "1 file patched, backed up",
-        _ => $"{PatchedFiles:N0} files patched, backed up",
+        0 => "游戏文件未被修改",
+        1 => "已修改 1 个文件，已备份",
+        _ => $"已修改 {PatchedFiles:N0} 个文件，已备份",
     };
 
     /// <summary>The status bar line: the running stage, else the last result, else the backup state.</summary>
@@ -105,16 +105,16 @@ public partial class MainWindowViewModel : ObservableObject
 
     public string ApplyText => SelectedCount switch
     {
-        0 => "Apply",
-        1 => "Apply 1 patch",
-        _ => $"Apply {SelectedCount} patches",
+        0 => "应用",
+        1 => "应用 1 个补丁",
+        _ => $"应用 {SelectedCount} 个补丁",
     };
 
     /// <summary>Why the game file cannot be used, or null when it can.</summary>
     public string? PathProblem =>
-        GamePath.Trim() is var path && path.Length == 0 ? "Choose Content.ggpk (standalone client) or Bundles2\\_.index.bin (Steam, Epic)."
-        : !GameIndex.IsSupported(path) ? "This is not Content.ggpk or _.index.bin."
-        : !File.Exists(path) ? "There is no file at this path."
+        GamePath.Trim() is var path && path.Length == 0 ? "请选择 Content.ggpk（独立客户端）或 Bundles2\\_.index.bin（Steam / Epic）。"
+        : !GameIndex.IsSupported(path) ? "这不是 Content.ggpk 或 _.index.bin。"
+        : !File.Exists(path) ? "该路径下没有文件。"
         : null;
 
     private void SwitchGame(PoeGame game)
@@ -190,7 +190,7 @@ public partial class MainWindowViewModel : ObservableObject
         catch (Exception e) when (e is IOException or InvalidDataException or System.Text.Json.JsonException)
         {
             PatchedFiles = 0;
-            Notice = new Notice(NoticeKind.Error, "Backup unreadable: " + e.Message);
+            Notice = new Notice(NoticeKind.Error, "备份无法读取：" + e.Message);
         }
     }
 
@@ -242,16 +242,16 @@ public partial class MainWindowViewModel : ObservableObject
             var foundNothing = result.PatchesThatFoundNothing;
             var applied = patches.Count - foundNothing.Count;
             var text = applied == patches.Count
-                ? $"Applied {Patches(applied)}, {Files(result.FilesWritten)} changed"
-                : $"Applied {applied} of {Patches(patches.Count)}, {Files(result.FilesWritten)} changed";
+                ? $"已应用 {Patches(applied)}，修改 {Files(result.FilesWritten)}"
+                : $"已应用 {applied} / {Patches(patches.Count)}，修改 {Files(result.FilesWritten)}";
             if (result.FilesRestored > 0)
-                text += $", {result.FilesRestored:N0} restored";
+                text += $"，还原 {result.FilesRestored:N0} 个";
             if (result.FilesReplacedByGame > 0)
-                text += $", {result.FilesReplacedByGame:N0} re-patched after a game update";
+                text += $"，游戏更新后重新应用 {result.FilesReplacedByGame:N0} 个";
             if (foundNothing.Count > 0)
             {
                 log.Line("found nothing: " + string.Join(", ", foundNothing.Select(p => p.Id)));
-                text += $". Nothing found for {string.Join(", ", foundNothing.Select(p => p.Name))}: wrong game or outdated PoE Redux";
+                text += $"。未找到：{string.Join(", ", foundNothing.Select(p => p.Name))}：游戏版本不匹配或 PoE Redux 过旧";
                 return new Notice(NoticeKind.Warning, text);
             }
             return new Notice(NoticeKind.Success, text);
@@ -271,9 +271,9 @@ public partial class MainWindowViewModel : ObservableObject
         {
             var result = await Task.Run(() => GameIndex.Use(path, parsePaths: false, index => PatchRunner.Restore(index, game, progress)));
             log.Line($"result: restored {result.FilesRestored}, replaced by game {result.FilesReplacedByGame}");
-            var text = $"Restored {Files(result.FilesRestored)}";
+            var text = $"已还原 {Files(result.FilesRestored)}";
             if (result.FilesReplacedByGame > 0)
-                text += $", {result.FilesReplacedByGame:N0} skipped (updated by the game)";
+                text += $"，跳过 {result.FilesReplacedByGame:N0} 个（已被游戏更新）";
             return new Notice(NoticeKind.Success, text);
         });
     }
@@ -286,15 +286,15 @@ public partial class MainWindowViewModel : ObservableObject
         if (Window is null)
             return;
         var confirmed = await Window.ConfirmAsync(
-            "Delete the backup?",
-            $"Restore original will no longer undo the patches to {Files(PatchedFiles)}. Verify integrity in Steam or PackCheck.exe can still bring the originals back.",
-            "Delete backup",
-            "Keep backup");
+            "删除备份？",
+            $"删除后将无法用「还原原始文件」撤销对 {Files(PatchedFiles)} 的修改。Steam 的验证完整性或 PackCheck.exe 仍可恢复原始文件。",
+            "删除备份",
+            "保留备份");
         if (!confirmed)
             return;
         BackupStore.Delete(Game);
         RefreshBackup();
-        Notice = new Notice(NoticeKind.Success, "Backup deleted");
+        Notice = new Notice(NoticeKind.Success, "备份已删除");
     }
 
     [RelayCommand]
@@ -308,7 +308,7 @@ public partial class MainWindowViewModel : ObservableObject
     {
         IsBusy = true;
         Notice = null;
-        Stage = "Reading index…";
+        Stage = "正在读取索引…";
         ProgressIsIndeterminate = true;
         Progress = 0;
         var progress = new Progress<PatchProgress>(ShowProgress);
@@ -319,7 +319,7 @@ public partial class MainWindowViewModel : ObservableObject
         catch (Exception e)
         {
             log.Line("error: " + e);
-            Notice = new Notice(NoticeKind.Error, $"Error: {e.Message} Close the game and retry.");
+            Notice = new Notice(NoticeKind.Error, $"错误：{e.Message} 请关闭游戏后重试。");
         }
         finally
         {
@@ -336,16 +336,16 @@ public partial class MainWindowViewModel : ObservableObject
         Progress = p.Done;
         Stage = p.Stage switch
         {
-            PatchStage.Patching => $"Checking {p.Done:N0}/{p.Total:N0}",
-            PatchStage.Writing => $"Writing {p.Done:N0}/{p.Total:N0}",
-            PatchStage.Saving => "Saving index…",
-            _ => "Finding files…",
+            PatchStage.Patching => $"正在检查 {p.Done:N0}/{p.Total:N0}",
+            PatchStage.Writing => $"正在写入 {p.Done:N0}/{p.Total:N0}",
+            PatchStage.Saving => "正在保存索引…",
+            _ => "正在查找文件…",
         };
     }
 
-    private static string Files(int count) => count == 1 ? "1 file" : $"{count:N0} files";
+    private static string Files(int count) => count == 1 ? "1 个文件" : $"{count:N0} 个文件";
 
-    private static string Patches(int count) => count == 1 ? "1 patch" : $"{count} patches";
+    private static string Patches(int count) => count == 1 ? "1 个补丁" : $"{count} 个补丁";
 
     private async Task CheckForUpdateAsync()
     {
@@ -355,7 +355,7 @@ public partial class MainWindowViewModel : ObservableObject
             if (update?.IsUpdateAvailable == true)
             {
                 _updateUrl = update.DownloadUrl;
-                UpdateText = $"Update {update.LatestVersion?.TrimStart('v', 'V')}";
+                UpdateText = $"更新 {update.LatestVersion?.TrimStart('v', 'V')}";
             }
         }
         catch (Exception)

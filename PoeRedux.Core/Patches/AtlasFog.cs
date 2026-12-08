@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using System.Text;
 
@@ -7,8 +7,8 @@ namespace PoeRedux.Patches;
 public class AtlasFog : IPatch
 {
     public string Id => "atlas-fog";
-    public string Name => "Atlas Fog";
-    public string Description => "No fog over the Atlas";
+    public string Name => "异界图鉴迷雾";
+    public string Description => "移除异界图鉴迷雾";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

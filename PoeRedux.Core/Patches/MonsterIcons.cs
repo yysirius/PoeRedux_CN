@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Data;
 using PoeRedux.Helpers;
 using PoeRedux.Models;
@@ -112,8 +112,8 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
     private readonly List<string> _notes = [];
 
     public override string Id => "monster-icons";
-    public override string Name => "Monster Icons";
-    public override string Description => "Monsters on the minimap";
+    public override string Name => "怪物图标";
+    public override string Description => "在小地图上显示怪物";
 
     /// <summary>The game this patch was made for; the icon list comes from its tables.</summary>
     public PoeGame Game => game;
@@ -191,12 +191,12 @@ public sealed partial class MonsterIcons(PoeGame game) : SwitchPatch
         // Bestiary beasts.
         var switches = new List<PatchSwitch>
         {
-            new("distant", "Unknown", Unchanged, OnByDefault: false),
-            new("normal", "Normal", Unchanged),
-            new("magic", "Magic", Unchanged),
-            new("rare", "Rare", Unchanged),
-            new("unique", "Unique", Unchanged),
-            new("bosses", "Bosses", Unchanged),
+            new("distant", "未发现", Unchanged, OnByDefault: false),
+            new("normal", "普通", Unchanged),
+            new("magic", "魔法", Unchanged),
+            new("rare", "稀有", Unchanged),
+            new("unique", "传奇", Unchanged),
+            new("bosses", "Boss", Unchanged),
         };
         foreach (var group in Objects)
             switches.Add(new(group.Id, group.Name, Unchanged, OnByDefault: group.Kind != ObjectKind.Beast));

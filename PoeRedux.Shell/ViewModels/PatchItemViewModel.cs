@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using PoeRedux.Patches;
 
 namespace PoeRedux.ViewModels;
@@ -62,7 +62,7 @@ public sealed partial class PatchGroupViewModel : ObservableObject
 
     public string Count => $"{Items.Count(i => i.IsSelected)}/{Items.Count}";
 
-    public string AllLabel => AllOn ? "All off" : "All on";
+    public string AllLabel => AllOn ? "全部关闭" : "全部开启";
 
     [CommunityToolkit.Mvvm.Input.RelayCommand]
     private void ToggleAll()
@@ -91,8 +91,8 @@ public sealed partial class PatchGroupViewModel : ObservableObject
 
     public static string TitleOf(int column) => column switch
     {
-        0 => "INFO",
-        1 => "SCENE",
-        _ => "EFFECTS",
+        0 => "信息",
+        1 => "场景",
+        _ => "特效",
     };
 }

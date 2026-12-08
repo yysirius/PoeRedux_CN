@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using System.Globalization;
 using System.Text;
@@ -13,8 +13,8 @@ public class Camera : IPatch, IPatchSettings
     public const double DefaultZoom = 2.4;
 
     public string Id => "camera";
-    public string Name => "Camera";
-    public string Description => "Default zoom level";
+    public string Name => "镜头";
+    public string Description => "初始缩放级别";
 
     private double _zoomLevel = DefaultZoom;
 

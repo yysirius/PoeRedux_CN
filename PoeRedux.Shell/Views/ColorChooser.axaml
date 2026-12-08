@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:primitives="clr-namespace:Avalonia.Controls.Primitives;assembly=Avalonia.Controls.ColorPicker"
              x:Class="PoeRedux.Views.ColorChooser">
@@ -10,13 +10,13 @@
                               ColorModel="Hsva" IsAlphaVisible="False" IsPerceptive="True"
                               ColorComponent="{Binding #Spectrum.ThirdComponent}"
                               HsvColor="{Binding #Spectrum.HsvColor, Mode=TwoWay}"
-                              AutomationProperties.Name="Brightness" />
+                              AutomationProperties.Name="亮度" />
       <primitives:ColorSpectrum Name="Spectrum" Grid.Column="1" CornerRadius="4"
-                                AutomationProperties.Name="Hue and saturation" />
+                                AutomationProperties.Name="色相与饱和度" />
     </Grid>
     <Grid ColumnDefinitions="Auto,*">
-      <TextBlock Classes="secondary" Text="Hex" VerticalAlignment="Center" Margin="0,0,10,0" />
-      <TextBox Name="Hex" Grid.Column="1" Classes="path" MaxLength="7" AutomationProperties.Name="Hex code" />
+      <TextBlock Classes="secondary" Text="十六进制" VerticalAlignment="Center" Margin="0,0,10,0" />
+      <TextBox Name="Hex" Grid.Column="1" Classes="path" MaxLength="7" AutomationProperties.Name="十六进制色值" />
     </Grid>
   </StackPanel>
 </UserControl>

@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 
 namespace PoeRedux.Patches;
@@ -10,8 +10,8 @@ namespace PoeRedux.Patches;
 public class LoadingScreen : IPatch
 {
     public string Id => "loading-screen";
-    public string Name => "Loading Screen";
-    public string Description => "No picture or tip while loading";
+    public string Name => "载入画面";
+    public string Description => "隐藏载入时的图片与提示";
 
     public void Collect(DirectoryNode root, PatchPlan plan)
     {

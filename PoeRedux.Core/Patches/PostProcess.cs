@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using System.Text;
 
@@ -11,14 +11,14 @@ namespace PoeRedux.Patches;
 public class PostProcess : SwitchPatch
 {
     public override string Id => "post-process";
-    public override string Name => "Screen Filters";
-    public override string Description => "No dark edges, blur or gray-out";
+    public override string Name => "屏幕滤镜";
+    public override string Description => "移除暗角、模糊与灰化";
 
     public override IReadOnlyList<PatchSwitch> Switches { get; } =
     [
-        new("vignette", "Dark screen edges", t => t.Replace("if( vignette_enable )", "if( 0 )", StringComparison.Ordinal)),
-        new("depth_of_field", "Background blur", t => t.Replace("if ( dof_enable )", "if ( 0 )", StringComparison.Ordinal)),
-        new("desaturation", "Gray-out", t => t.Replace("if( desaturation_enable )", "if( 0 )", StringComparison.Ordinal)),
+        new("vignette", "屏幕暗角", t => t.Replace("if( vignette_enable )", "if( 0 )", StringComparison.Ordinal)),
+        new("depth_of_field", "背景模糊", t => t.Replace("if ( dof_enable )", "if ( 0 )", StringComparison.Ordinal)),
+        new("desaturation", "灰化", t => t.Replace("if( desaturation_enable )", "if( 0 )", StringComparison.Ordinal)),
     ];
 
     public override void Collect(DirectoryNode root, PatchPlan plan)

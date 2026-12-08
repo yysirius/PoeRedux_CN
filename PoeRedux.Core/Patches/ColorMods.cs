@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using PoeRedux.Models;
 using PoeRedux.Patches.ModColors;
@@ -28,8 +28,8 @@ public class ColorMods : IPatch, IPatchSettings
     }
 
     public string Id => "color-mods";
-    public string Name => "Color Mods";
-    public string Description => "Colors map mods by group";
+    public string Name => "词缀配色";
+    public string Description => "按分组为地图词缀着色";
 
     public PoeGame Game { get; }
 

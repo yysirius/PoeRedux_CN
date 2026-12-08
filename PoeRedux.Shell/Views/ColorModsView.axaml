@@ -96,8 +96,8 @@
       </ItemsControl.ItemsPanel>
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="vm:ModGroupViewModel">
-          <Button Classes="modchip" Margin="0,0,6,6" ToolTip.Tip="Change the color of this group"
-                  AutomationProperties.Name="{Binding Name, StringFormat='{}{0} color'}">
+          <Button Classes="modchip" Margin="0,0,6,6" ToolTip.Tip="更改此组的颜色"
+                  AutomationProperties.Name="{Binding Name, StringFormat='{}{0} 颜色'}">
             <StackPanel Orientation="Horizontal" Spacing="6">
               <Border Width="10" Height="10" CornerRadius="2" Background="{Binding Brush}" VerticalAlignment="Center" />
               <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
@@ -117,7 +117,7 @@
     </ItemsControl>
 
     <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
-      <TextBox Text="{Binding Search}" PlaceholderText="Find a mod line" AutomationProperties.Name="Find a mod line" />
+      <TextBox Text="{Binding Search}" PlaceholderText="查找词缀行" AutomationProperties.Name="查找词缀行" />
       <ComboBox Grid.Column="1" Margin="6,0,0,0" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}"
                 Width="112" VerticalAlignment="Stretch">
         <ComboBox.ItemTemplate>
@@ -154,8 +154,8 @@
                                          FontSize="12" LineHeight="16" />
                             </Button>
                             <Button Grid.Column="2" Classes="grouppick" Margin="8,0,0,0" VerticalAlignment="Center"
-                                    ToolTip.Tip="Group"
-                                    AutomationProperties.Name="{Binding Group.Name, StringFormat='Group: {0}'}">
+                                    ToolTip.Tip="分组"
+                                    AutomationProperties.Name="{Binding Group.Name, StringFormat='分组：{0}'}">
                               <Grid ColumnDefinitions="Auto,*,Auto">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="{Binding Group.Brush}"
                                         VerticalAlignment="Center" />

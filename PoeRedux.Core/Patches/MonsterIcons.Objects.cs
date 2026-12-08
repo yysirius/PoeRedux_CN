@@ -1,4 +1,4 @@
-using LibBundle3.Nodes;
+﻿using LibBundle3.Nodes;
 using PoeRedux.Helpers;
 using PoeRedux.Models;
 using System.Text.RegularExpressions;
@@ -34,10 +34,10 @@ public sealed partial class MonsterIcons
         string Id, string Name, string Section, ObjectKind Kind, bool InPoe2, string DefaultIcon, string[] Files,
         string? OpenState = null, string[]? Ends = null, string[]? EndFiles = null, string[]? BaseLooks = null);
 
-    public const string MonstersSection = "Monsters";
-    public const string BeastsSection = "Bestiary beasts";
-    private const string ChestsSection = "Chests";
-    private const string AzmeriSection = "Azmeri";
+    public const string MonstersSection = "怪物";
+    public const string BeastsSection = "野兽";
+    private const string ChestsSection = "宝箱";
+    private const string AzmeriSection = "阿兹莫里";
 
     private static ObjectItem Beast(string id, string name, params string[] files) =>
         new("beast_" + id, name, BeastsSection, ObjectKind.Beast, InPoe2: false, "BlightBoss", files);
@@ -101,10 +101,10 @@ public sealed partial class MonsterIcons
         Beast("war_hound", "War Hound",
             "metadata/monsters/leagueharvest/red/hound.ot", "metadata/monsters/leagueharvest/red/houndmemoryline.ot"),
 
-        new("breach", "Breach chests", ChestsSection, ObjectKind.Marker, InPoe2: true, "RewardChestBreach",
+        new("breach", "裂隙宝箱", ChestsSection, ObjectKind.Marker, InPoe2: true, "RewardChestBreach",
             ["metadata/chests/breach/brequelchestbase.ot"],
             OpenState: "open", Ends: ["StateMachine.on_or_create_state_open_1", "Chest.on_open"]),
-        new("delve", "Delve chests", ChestsSection, ObjectKind.Marker, InPoe2: false, "RewardChestFossil",
+        new("delve", "挖矿宝箱", ChestsSection, ObjectKind.Marker, InPoe2: false, "RewardChestFossil",
             ["metadata/chests/delvechests/delvechestbase.ot"],
             OpenState: "delve_chest_open",
             Ends: ["StateMachine.on_or_create_state_delve_chest_open_1", "Transitionable.on_transition", "Chest.on_open"]),

@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:PoeRedux.ViewModels"
              xmlns:views="using:PoeRedux.Views"
@@ -27,34 +27,34 @@
           </Viewbox>
         </Border>
         <Grid ColumnDefinitions="*,*">
-          <TextBlock Classes="muted" Text="explored" />
-          <TextBlock Grid.Column="1" Classes="muted" Text="unexplored" HorizontalAlignment="Right" />
+          <TextBlock Classes="muted" Text="已探索" />
+          <TextBlock Grid.Column="1" Classes="muted" Text="未探索" HorizontalAlignment="Right" />
         </Grid>
       </StackPanel>
 
       <Border Classes="row">
         <Grid ColumnDefinitions="*,Auto">
-          <TextBlock Text="Unexplored opacity" VerticalAlignment="Center" />
+          <TextBlock Text="未探索区域不透明度" VerticalAlignment="Center" />
           <views:Stepper Grid.Column="1" Value="{Binding RevealPercent}" Minimum="0" Maximum="100" Step="1"
-                         Format="0'%'" AutomationProperties.Name="How strongly unexplored areas show" />
+                         Format="0'%'" AutomationProperties.Name="未探索区域显示强度" />
         </Grid>
       </Border>
       <Border Classes="row">
         <Grid ColumnDefinitions="*,Auto,Auto">
-          <TextBlock Text="Floor" VerticalAlignment="Center" />
+          <TextBlock Text="地面" VerticalAlignment="Center" />
           <views:ColorField Grid.Column="1" Color="{Binding WalkableColor}" Margin="0,0,6,0" VerticalAlignment="Center"
-                            AutomationProperties.Name="Floor color" />
+                            AutomationProperties.Name="地面颜色" />
           <views:Stepper Grid.Column="2" Value="{Binding WalkableOpacityPercent}" Minimum="0" Maximum="100" Step="5"
-                         Format="0'%'" AutomationProperties.Name="Floor opacity" />
+                         Format="0'%'" AutomationProperties.Name="地面不透明度" />
         </Grid>
       </Border>
       <Border Classes="row" BorderThickness="0">
         <Grid ColumnDefinitions="*,Auto,Auto">
-          <TextBlock Text="Edges" VerticalAlignment="Center" />
+          <TextBlock Text="边缘" VerticalAlignment="Center" />
           <views:ColorField Grid.Column="1" Color="{Binding EdgeColor}" Margin="0,0,6,0" VerticalAlignment="Center"
-                            AutomationProperties.Name="Edge color" />
+                            AutomationProperties.Name="边缘颜色" />
           <views:Stepper Grid.Column="2" Value="{Binding EdgeOpacityPercent}" Minimum="0" Maximum="100" Step="5"
-                         Format="0'%'" AutomationProperties.Name="Edge opacity" />
+                         Format="0'%'" AutomationProperties.Name="边缘不透明度" />
         </Grid>
       </Border>
     </StackPanel>

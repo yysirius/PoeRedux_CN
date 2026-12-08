@@ -1,4 +1,4 @@
-using Avalonia.Media;
+﻿using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PoeRedux.Patches;
@@ -71,7 +71,7 @@ public sealed partial class CameraViewModel : SettingsViewModel
 
     public double Min => Camera.MinZoom;
     public double Max => Camera.MaxZoom;
-    public override string Summary => $"zoom {_camera.ZoomLevel.ToString("0.0", CultureInfo.InvariantCulture)}";
+    public override string Summary => $"缩放 {_camera.ZoomLevel.ToString("0.0", CultureInfo.InvariantCulture)}";
 
     [ObservableProperty]
     public partial double Zoom { get; set; }
@@ -113,7 +113,7 @@ public sealed partial class MinimapViewModel : SettingsViewModel
         Reload();
     }
 
-    public override string Summary => $"{Math.Round(_minimap.Reveal * 100).ToString(CultureInfo.InvariantCulture)}% opacity";
+    public override string Summary => $"不透明度 {Math.Round(_minimap.Reveal * 100).ToString(CultureInfo.InvariantCulture)}%";
 
     [ObservableProperty] public partial double RevealPercent { get; set; }
     [ObservableProperty] public partial Color WalkableColor { get; set; }
@@ -222,7 +222,7 @@ public sealed partial class FoldersViewModel : SettingsViewModel
     public new FolderSweepPatch Patch { get; }
     public ObservableCollection<string> Kept { get; } = [];
     public string Root => Patch.Root + "/";
-    public override string Summary => $"{Patch.Kept.Count} kept";
+    public override string Summary => $"保留 {Patch.Kept.Count} 个";
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AddCommand))]
