@@ -35,18 +35,20 @@ jobs:
         files: |
           PoeRedux-${{ github.ref_name }}-win-x64.exe
         body: |
-          ## PoE Redux ${{ github.ref_name }}
+          ## PoeRedux 汉化版 ${{ github.ref_name }}
 
-          ### Changelog
-          - Minimap: the unexplored-area setting is now called Unexplored opacity, and its card shows "18% opacity" instead of "18% reveal".
+          ### 更新内容
+          - 主界面、设置页、弹窗提示完整简体中文汉化
+          - 词缀配色表的分类与词缀名使用国服客户端官方中文（比 poedb 更准）
+          - 小地图未探索区域设置更名为"未探索透明度"，数值显示"18% 透明度"
 
-          ### Installation
-          1. Download `PoeRedux-${{ github.ref_name }}-win-x64.exe`
-          2. Run the executable
-          
-          ### System Requirements
-          - Windows 10 version 2004 or later
-          - .NET 10.0 Runtime (included in self-contained build)
+          ### 安装
+          1. 下载 `PoeRedux-${{ github.ref_name }}-win-x64.exe`
+          2. 双击运行即可（已内置 .NET 10 运行时，无需另行安装）
+
+          ### 系统要求
+          - Windows 10 2004 或更高版本
+          - 单文件自包含程序，开箱即用
         draft: false
         prerelease: false
       env:
